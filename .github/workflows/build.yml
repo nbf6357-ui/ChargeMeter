@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o ChargeMeter.zip
+      - run: unzip -o "ChargeMeter (2).zip"
       - run: gradle assembleDebug
         working-directory: ChargeMeter
       - uses: actions/upload-artifact@v4
