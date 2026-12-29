@@ -14,7 +14,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o "$(git log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep -m1 zip)"
+      - run: |
+          unzip -o "$(git log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep -m1 zip)"
       - run: gradle assembleDebug
         working-directory: ChargeMeter
       - uses: actions/upload-artifact@v4
